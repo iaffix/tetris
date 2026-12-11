@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#cfcbc2">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="方塊堆疊">
+  <meta name="description" content="手機網頁版落下方塊消除遊戲">
+  <title>俄羅斯方塊</title>
+  <meta name="claude:search"
+    content="A mobile falling-block puzzle game in a retro handheld console shell: a dark screen with glossy colored blocks set in a grey plastic body with a D-pad, round A and B buttons and Start/Select keys. Move and rotate pieces to fill and clear rows, with hold, next-piece preview, levels and a saved high score. A block-stacking, line-clearing arcade game.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="app" class="shell">
+    <section class="bezel">
+      <div class="bezel-top">
+        <span class="led" id="led"></span>
+        <span class="bezel-label">POWER</span>
+      </div>
+      <div class="screen">
+        <header class="hud">
+          <div class="panel">
+            <div class="label">保留</div>
+            <canvas id="hold" width="64" height="44"></canvas>
+          </div>
+          <div class="stats">
+            <div><span class="label">分數</span><span id="score">0</span></div>
+            <div><span class="label">最高</span><span id="best">0</span></div>
+            <div><span class="label">等級</span><span id="level">1</span></div>
+            <div><span class="label">行數</span><span id="lines">0</span></div>
+          </div>
+          <div class="panel">
+            <div class="label">下一個</div>
+            <canvas id="next" width="64" height="44"></canvas>
+          </div>
+        </header>
+        <main class="board-wrap" id="boardWrap">
+          <canvas id="board"></canvas>
+          <div class="overlay" id="overlay">
+            <div class="card">
+              <h1 id="ovTitle">俄羅斯方塊</h1>
+              <div id="ovBody" class="ov-body">
+                <p>排滿一整行即可消除得分！</p>
+                <ul class="help">
+                  <li>十字鍵 ◀ ▶：移動</li>
+                  <li>十字鍵 ▼：加速　▲：落底</li>
+                  <li>A：右轉　B：左轉</li>
+                  <li>SELECT：保留</li>
+                  <li>START：暫停</li>
+                </ul>
+              </div>
+              <button class="btn primary" id="ovBtn" type="button">開始遊戲</button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <section class="pad-area">
+      <div class="dpad">
+        <button class="dir up" data-action="drop" type="button" aria-label="直接落底"><span>▲</span></button>
+        <button class="dir left" data-action="left" type="button" aria-label="左移"><span>◀</span></button>
+        <div class="dir center"></div>
+        <button class="dir right" data-action="right" type="button" aria-label="右移"><span>▶</span></button>
+        <button class="dir down" data-action="down" type="button" aria-label="加速下落"><span>▼</span></button>
+      </div>
+      <div class="ab">
+        <div class="ab-btn b">
+          <button class="round" data-action="ccw" type="button" aria-label="B 左轉"></button>
+          <span>B</span>
+        </div>
+        <div class="ab-btn a">
+          <button class="round" data-action="cw" type="button" aria-label="A 右轉"></button>
+          <span>A</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ss">
+      <div class="ss-btn">
+        <button class="pill" data-action="hold" type="button" aria-label="SELECT 保留"></button>
+        <span>SELECT</span>
+      </div>
+      <div class="ss-btn">
+        <button class="pill" data-action="start" type="button" aria-label="START 開始或暫停"></button>
+        <span>START</span>
+      </div>
+    </section>
+
+    <div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <script src="game.js"></script>
+</body>
+
+</html>
