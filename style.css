@@ -291,11 +291,12 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 4px 0;
+  gap: 12px;
+  padding: 14px 4px 0;
 }
 
 .dpad {
-  position: relative;
+  flex-shrink: 0;
   width: var(--dpad);
   height: var(--dpad);
   display: grid;
@@ -336,35 +337,42 @@ body {
   color: #7a7a82;
 }
 
+/* A/B：不旋轉整組，用絕對定位排成斜線，版面空間與實際外觀一致 */
 .ab {
-  display: flex;
-  gap: calc(var(--abs) * 0.35);
-  transform: rotate(-25deg);
-  padding: 10px 12px;
-  margin-right: 2px;
-  border-radius: 50px;
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--abs) * 2.7);
+  height: calc(var(--abs) * 1.75);
+}
+
+.ab::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--abs) * 0.05);
+  top: calc(var(--abs) * 0.375);
+  width: calc(var(--abs) * 2.6);
+  height: calc(var(--abs) * 1.15);
+  border-radius: 999px;
   background: rgba(0, 0, 0, 0.06);
+  transform: rotate(-25deg);
 }
 
 .ab-btn {
+  position: absolute;
+  width: var(--abs);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
-.ab-btn.a {
-  margin-top: calc(var(--abs) * -0.45);
-}
+.ab-btn.b { left: calc(var(--abs) * 0.2); top: calc(var(--abs) * 0.75); }
+.ab-btn.a { left: calc(var(--abs) * 1.5); top: calc(var(--abs) * 0.15); }
 
-.ab-btn.b {
-  margin-top: calc(var(--abs) * 0.25);
-}
-
-.ab-btn span,
 .ss-btn span {
-  font: 9px var(--pixel);
+  font: 9px/1 var(--pixel);
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .round {
@@ -374,6 +382,10 @@ body {
   border: none;
   background: radial-gradient(circle at 35% 30%, #c24a7c, var(--ab) 60%, #7a1d45);
   box-shadow: 0 4px 0 #5e1535, 0 6px 8px rgba(0, 0, 0, 0.3);
+  color: #111;
+  font: calc(var(--abs) * 0.3) / 1 var(--pixel);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+  padding-left: 2px;
   touch-action: none;
   cursor: pointer;
 }
@@ -383,12 +395,19 @@ body {
   box-shadow: 0 1px 0 #5e1535, 0 2px 3px rgba(0, 0, 0, 0.3);
 }
 
-/* ---------- SELECT / START ---------- */
+/* ---------- SELECT / START 與喇叭孔 ---------- */
 .ss {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  margin-top: clamp(6px, 2dvh, 18px);
+  padding: 12px 0 8px;
+}
+
+.ss-mid {
+  grid-column: 2;
   display: flex;
-  justify-content: center;
-  gap: 22px;
-  margin-top: clamp(8px, 2.5dvh, 22px);
+  gap: 16px;
 }
 
 .ss-btn {
@@ -400,8 +419,8 @@ body {
 }
 
 .pill {
-  width: 56px;
-  height: 16px;
+  width: 52px;
+  height: 15px;
   border-radius: 10px;
   border: none;
   background: #8b8a90;
@@ -422,20 +441,19 @@ body {
   background: #6f6e74;
 }
 
-/* ---------- 喇叭孔 ---------- */
 .speaker {
-  position: absolute;
-  right: 22px;
-  bottom: calc(env(safe-area-inset-bottom) + 18px);
+  grid-column: 3;
+  justify-self: end;
   display: flex;
-  gap: 7px;
+  gap: 6px;
+  margin-right: 6px;
   transform: rotate(-25deg);
   pointer-events: none;
 }
 
 .speaker i {
-  width: 6px;
-  height: 44px;
+  width: 5px;
+  height: 36px;
   border-radius: 3px;
   background: var(--shell-dark);
   box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.3);
@@ -446,20 +464,19 @@ body {
     --dpad: clamp(90px, 15dvh, 104px);
     --abs: clamp(40px, 7dvh, 48px);
   }
-  .shell { padding-bottom: calc(env(safe-area-inset-bottom) + 8px); }
+  .shell { padding-bottom: calc(env(safe-area-inset-bottom) + 6px); }
   .bezel { padding: 6px 10px 10px; border-radius: 10px 10px 28px 10px; }
   .bezel-top { margin-bottom: 5px; height: 10px; }
   .brand { margin: 5px 0 0 4px; font-size: 12px; }
   .brand i { font-size: 8px; }
-  .pad-area { padding-top: 2px; }
-  .ab { padding: 6px 8px; }
-  .ab-btn { gap: 3px; }
-  .ss { margin-top: 4px; gap: 18px; }
-  .ss-btn { gap: 3px; }
-  .ss-btn span, .ab-btn span { font-size: 8px; }
-  .pill { width: 48px; height: 13px; }
-  .speaker { right: 16px; bottom: calc(env(safe-area-inset-bottom) + 10px); gap: 5px; }
-  .speaker i { width: 5px; height: 28px; }
+  .pad-area { padding-top: 10px; }
+  .ss { margin-top: 2px; padding: 10px 0 6px; }
+  .ss-mid { gap: 12px; }
+  .ss-btn { gap: 4px; }
+  .ss-btn span { font-size: 8px; }
+  .pill { width: 46px; height: 13px; }
+  .speaker { gap: 5px; }
+  .speaker i { width: 4px; height: 26px; }
   .stats span:last-child { font-size: 14px; }
 }
 
